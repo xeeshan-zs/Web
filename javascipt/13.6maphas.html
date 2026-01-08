@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>JavaScript Maps</h2>
+<p>Using Map.has():<br> The has() method returns true if a key exists in a Map:</p>
+
+<p id="maphas"></p>
+
+<script>
+// Create a Map
+const fruits = new Map([
+  ["apples", 500],
+  ["bananas", 300],
+  ["oranges", 200]
+]);
+
+document.getElementById("maphas").innerHTML = fruits.has("apples");
+</script>
+
+</body>
+</html>

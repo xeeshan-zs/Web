@@ -1,0 +1,54 @@
+<!--
+The HTML class attribute is used to specify a class for an HTML element.
+Multiple HTML elements can share the same class.
+Using The class Attribute
+The class attribute is often used to point to a class name in a 
+style sheet. 
+It can also be used by a JavaScript to access 
+and manipulate elements with the specific class name.
+In the following example we have three
+ <div> elements with a class attribute with the value of "university". 
+All of the three <div> elements will be styled equally according to the 
+.University style definition in the head section:
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.University {
+  background-color: rgb(240, 210, 145);
+  color: rgb(155, 87, 15);
+  border: 2px solid black;
+  margin: 20px;
+  padding: 20px;
+}
+.Uni {
+  background-color: rgb(28, 200, 140);
+  color: rgb(155, 87, 15);
+  border: 2px solid black;
+  margin: 20px;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="University">
+<h2>UCP</h2>
+<p>uNIVERSITY OF cENTRAL pUNJAB.</p>
+</div> 
+
+<div class="Uni">
+<h2>NUML</h2>
+<p>National University of Modern Languages.</p>
+</div>
+
+<div class="University">
+<h2>PU</h2>
+<p>University of the Punjab.</p>
+</div>
+
+</body>
+</html>
+

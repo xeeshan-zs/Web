@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript For Loop</h2>
+
+<p id="for"></p>
+
+<script>
+//for - loops through a block of code a number of times
+const vegitables = ["cucumber", "chillie", "egg plant", "cabbage", "garlic", "ginger"];
+let text = "";
+for (let i = 0; i < vegitables.length; i++) { 
+  text += vegitables
+  [i] + "<br>";
+}
+document.getElementById("for").innerHTML = text;
+</script>
+
+</body>
+</html>

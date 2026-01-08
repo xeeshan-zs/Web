@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<style>
+    body{
+        padding: 40px;
+    }
+button{
+
+    margin: 30px 0;
+    display: block;
+
+}
+</style>
+    <body>
+        <h1>ITS DOM INTRODUCTION</h1>
+        <H2><P>What all I can do with DOM ???</P></H2>
+        <img src="maxresdefault.jpg" alt="DOM" width="300px" height="300px"/>
+<button onclick="color()">CLICK ME</button>
+<script>
+    let h1=document.querySelector('h1');
+     h1.innerHTML = "HELLOW ITS DOMM I CHANGED IT";
+     h1.style.color= "RED"; 
+     let image=document.querySelector('img');
+     image.src="maxresdefault.jpg";
+     image.remove();
+     let div = document.createElement ("div");
+     div.innerHTML = "bscs";
+     let body = document.querySelector ("body");
+     body.appendChild(div);
+     function color () {
+        let body = document.querySelector ("body");
+        body.style.backgroundColor="pink";
+
+
+     }
+
+</script>
+    </body>
+</html>

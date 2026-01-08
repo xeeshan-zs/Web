@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSS Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400&family=Roboto:wght@300&display=swap" rel="stylesheet">
+	
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />	
+</head>
+
+<body>
+	<style>
+		body{
+			font-family: 'Open Sans', sans-serif;
+            font-family: 'Roboto', sans-serif;
+			background-color:#060922;
+		}
+		ul li {
+			list-style-type: none;
+			display:inline-block;
+			padding:10px;
+		}
+		nav{
+			color:white;
+			display:flex;
+			justify-content: space-around;
+		}
+		nav ul li a{
+			color:white;
+			text-decoration:none;
+		}
+		nav ul li a:hover{
+			color:#09aff4;
+			font-weight: bold;
+
+		}
+		header{
+			/*background-image: url("pattern-bg-1.jpg");*/
+			padding:40px;
+		}
+		header div h1{
+			color:white;
+			font-size:48px;
+			line-height: 65px;
+		}
+		button{
+			background:none;
+			border:solid 1px #09AFF4;
+			color:#09AFF4;
+			font-size:14px;
+			padding:10px 30px 10px 30px;
+			border-radius:2px 15px 2px 15px;
+			transition:background 1s ease-in-out;
+		}
+		button:hover{
+			background:aqua;
+			color:white;
+		}
+		.panel{
+			border: solid 1px #09AFF4;
+            border-radius: 10px;
+            padding: 30px;
+            color: white;
+    		width: 350px;
+   		    margin: 5px;
+            line-height: 25px;
+		}
+		.panel a{
+			color:#09AFF4;
+			text-decoration:none;
+			font-size:16px;
+		}
+		.panelOuter{
+			display:flex;
+			flex-wrap:wrap;
+			justify-content:center;
+		}
+		
+	</style>
+	<nav>
+		<div>Logo</div>
+		<div>
+			<ul>
+				<li><a href="#">Home</a></li>
+				<li><a href="#">About Us</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">Portfolio</a></li>
+				<li><a href="#">Blog</a></li>
+				<li><a href="#">Pages</a></li>
+				<li><a href="#">About Us</a></li>
+				<li><a href="#">Contact Us</a></li>
+			</ul>
+		</div>
+		<div>
+			<i class="fa-solid fa-magnifying-glass"></i>
+		</div>
+	</nav>
+	<header>
+		<div>Icons go here</div>
+		<div>
+			<p style="color:aqua; font-weight: bold; text-transform:uppercase;">IT Solutions</p>
+			<h1>Providing The Best Services &<br/>IT Solutions</h1>
+			<p style="color:white;">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, ea molestiae repellendus nesciunt ut, voluptatem hic quae tenetur animi rerum, laborum quas, minus aliquid sapiente possimus voluptate inventore assumenda voluptates?
+			</p>
+			<button>Start Now</button>
+			<button></button>
+		</div>
+	</header>
+	<section class="panelOuter">
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09FF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09AFF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09AFF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09AFF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09AFF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+		<div class="panel">
+			<i class="fa-solid fa-magnifying-glass" style="color:#09AFF4; font-size:36px;"></i>
+			<h3>Web Development</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia deleniti aspernatur delectus sit perspiciatis repellat, odit sequi ipsum, suscipit quidem cumque.</p>
+			<a href="#">Read More -></a>
+		</div>
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<section>
+		<!-- The Section goes here -->
+	</section>
+	<footer>
+		<!-- The Footer goes here -->
+	</footer>
+</body>
+</html>

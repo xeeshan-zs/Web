@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXBOX</title>
+<!--CSS FlexBox
+ FlexBox aka Flexible Box Layout makes it easier to layout, align and style items 
+in the container while maintaining the responsiveness of the website.
+To create a flexbox you need to set the display of the container as flex
+Eg: {display: flex;}
+This element is called the flex container, and stores the sub-elements which are known as flex items -->
+<style>
+    .container{
+        height: 544px;
+        width: 100%;
+        border: 5px solid rgb(3, 3, 14);
+        /*initialize the container as a flex box*/
+        display: flex;
+     /*
+     flex container properties
+     flex-direction:row;(default)
+     flex-direction: column;
+     flex-direction: row reserve; (right align)
+     */
+     
+      /*flex-wrap: wrap;
+     flex-wrap: wrap-reverse;
+    to use flex ditection and flex wrap togather 
+      togather */
+      flex-flow: row-reverse wrap;
+      /* to align the things in center */
+justify-content: center;
+justify-content: space-between;
+justify-content: space-around ;
+justify-content: space-evenly ;
+
+align-items: center;
+align-items: flex-end;
+align-items: flex-start;
+align-items: stretch;
+
+
+      
+
+
+
+
+
+        /*  FOR UTLIZING FLEX WE WILL USE DISPLAY
+        IN CONTAINER AFTER USING OT ALL WERE IN INLINE 
+        REMEMBER BEFORE THEY ARE IN A BLOCK MEANS THEY COVER THE 
+        BLOCK  after display we will set the width */
+    }
+    .item{
+width: 200px;
+height: 200px;
+background-color: #e62222;
+border: 5PX rgb(162, 92, 7);
+margin: 10px;
+padding: 3px;
+
+    }
+    #IT1{
+
+    }
+  
+</style>
+       
+    
+</head>
+<body>
+<H1>FLECBOX INTRODUCTION</H1>
+    <div class="container">
+        <div class="item" id="IT1"> item1</div>
+        <div class="item" id="IT2">item2</div>
+        <div class="item" id="IT">item3</div>
+        <div class="item" id="IT4">item4</div>
+
+
+
+    </div>
+
+    
+    
+    
+
+    
+</body>
+</html>

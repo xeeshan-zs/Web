@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript if else statement</h2>
+<p>the code new Date().getHours() is a JavaScript expression that retrieves the current hour in 24-hour format according to the user's local time zone. <br>
+
+    Here's a breakdown of how it works: <br>
+    
+    new Date(): This part creates a new JavaScript Date object. <br> The Date object represents a specific point in time. When you use new Date() without any arguments, it gets the current date and time of the device or system running the JavaScript code.
+    
+    <br> .getHours(): This is a method called on the Date object. The .getHours() method specifically extracts the hour value (0-23) from the Date object.</p>
+
+
+
+<p id="ifelse"></p>
+
+<script>
+const hour = new Date().getHours(); 
+let greeting;
+if (hour < 18) {
+  greeting = "Good day";
+} else {
+  greeting = "Good evening";
+}
+document.getElementById("ifelse").innerHTML = greeting;
+</script>
+
+</body>
+</html>

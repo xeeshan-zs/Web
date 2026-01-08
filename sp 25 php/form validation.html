@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation and Album Titles</title>
+    <style>
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .album-list {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .album-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .album-list li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+    <form id="registrationForm">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+            <div class="error-message" id="usernameError"></div>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <div class="error-message" id="emailError"></div>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <div class="error-message" id="passwordError"></div>
+        </div>
+        <div>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" 
+            name="confirmPassword">
+            <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+        <button type="submit">Submit</button>
+        <div id="formSuccess" style="color: green; margin-top: 10px;"></div>
+    </form>
+
+    <div class="album-list">
+        <h2>Album Titles</h2>
+        <ul id="albumTitles">
+            <li>Loading albums...</li>
+        </ul>
+        <div id="albumError" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById
+        ('confirmPassword');
+        const usernameError = document.getElementById('usernameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById
+        ('confirmPasswordError');
+        const formSuccess = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            validateForm();
+        });
+
+        function validateForm() {
+            let isValid = true;
+
+            // Validate Username
+            if (usernameInput.value.trim() === '') {
+                displayError(usernameError, 'Username is required.');
+                isValid = false;
+            } else if (usernameInput.value.trim().length < 3) {
+                displayError(usernameError, 
+                'Username must be at least 3 characters long.');
+                isValid = false;
+            } else {
+                clearError(usernameError);
+            }
+
+            // Validate Email
+            if (emailInput.value.trim() === '') {
+                displayError(emailError, 'Email is required.');
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value.trim())) {
+                displayError(emailError, 'Invalid email format.');
+                isValid = false;
+            } else {
+                clearError(emailError);
+            }
+
+            // Validate Password
+            if (passwordInput.value === '') {
+                displayError(passwordError, 'Password is required.');
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                displayError(passwordError, 
+                'Password must be at least 6 characters long.');
+                isValid = false;
+            } else {
+                clearError(passwordError);
+            }
+
+            // Validate Confirm Password
+            if (confirmPasswordInput.value === '') {
+                displayError(confirmPasswordError,
+                 'Confirm password is required.');
+                isValid = false;
+            } else if (confirmPasswordInput.value !== passwordInput.value) {
+                displayError(confirmPasswordError,
+                 'Passwords do not match.');
+                isValid = false;
+            } else {
+                clearError(confirmPasswordError);
+            }
+
+            if (isValid) {
+                formSuccess.textContent = 'Form submitted successfully!';
+                form.reset(); // Optionally reset the form
+            } else {
+                formSuccess.textContent = ''; 
+                // Clear success message if there are errors
+            }
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function displayError(element, message) {
+            element.textContent = message;
+        }
+
+        function clearError(element) {
+            element.textContent = '';
+        }
+
+        // Fetch Album Titles
+        const albumTitlesList = document.getElementById('albumTitles');
+        const albumErrorDiv = document.getElementById('albumError');
+        const apiUrl = 'https://jsonplaceholder.typicode.com/albums';
+
+        fetch(apiUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(albums => {
+                albumTitlesList.innerHTML = ''; 
+                // Clear the "Loading..." message
+                albums.forEach(album => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = album.title;
+                    albumTitlesList.appendChild(listItem);
+                });
+            })
+            .catch(error => {
+                albumTitlesList.innerHTML = ''; 
+                // Clear the "Loading..." message
+                displayError(albumErrorDiv, 
+                `Failed to fetch albums: ${error.message}`);
+            });
+    </script>
+
+</body>
+</html>

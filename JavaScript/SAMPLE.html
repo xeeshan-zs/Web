@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB TASK 4</title>
+</head>
+<body>
+    <p>hello everyone</p> 
+    <button id="bscs" onkeypree="keypree()">keypree</button>
+    <button onclick="numl()">prompt</button>
+    <button ondoubleclick="doubleclick()">doubleclick</button>
+    <button onrightclick="rightclick()" >rightclick</button>
+    <button onmousedown="mousedown()">mousedown</button>
+    <button onmouseout="mouseout()" >mouseout</button>
+    <button onmouseover="mouseover()">mouseover</button>
+    <button onmouseup="mouseup()">mouseup</button>
+    <script>
+        function numl(){
+            alert("MIDS ARRE COMMING");
+        }
+        doubleclick=()=>{
+            document.write("BSCS 5TH SEMESTER double click")
+        } 
+         rightclick=()=>{
+            document.write("BSCS 6TH SEMESTER right click")
+        } 
+         mouseover=()=>{
+            document.write("BSCS 7TH SEMESTER mouseover")
+        }  
+        mouseout=()=>{
+            document.write("BSCS 8TH SEMESTER mouseout")
+        } 
+        mouseup=()=>{
+            document.write("BSCS 9TH SEMESTER mouseup")
+        }  
+        mousedown=()=>{
+            document.write("BSCS 10TH SEMESTER mousedown")
+        }
+        keypree=()=>{
+            document.write("it's a keyword event keypree")
+        }
+
+       
+
+//888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
+// DOING SAME THING WITH IF ELSE STATEMENT
+// const hour=new Date().getHours();
+// let greetings;
+// if(hour<18){
+//     greeting="Good Day";
+// }
+// else{
+//     greeting ="Good Evening";
+// }
+// document.getElementById("bscs").innerHTML=greetings;
+
+//888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
+
+// doing samething but this time with switch cases
+// const hours= new Date().getHours();
+//         let greetings;
+
+//         switch(true){
+//             case hours<12:greetings="GOOD MORNING";break;
+//             case hours>12&&hours<18:greetings="GOOD AFTERNOON";break;
+//             case hours>18:greetings="GOOD EVENING";break;
+//         }
+//         document.getElementById("bscs").innerHTML=greetings;
+
+//888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
+
+        // doing same thing but this time with for loop
+        const hours= new Date().getHours();
+        const timeRanges=[
+           { start:0,end:12,greetings:"GOOD MORNING"},
+           { start:12,end:18,greetings:"GOOD AFTERNOON"},
+           { start:18,end:24,greetings:"GOOD EVENING"}
+        ];
+let greetings="default greetings";
+for (const range of timeRanges) {
+    if (hour >= range.start && hour < range.end) {
+    greetings = range.greetings;
+    break;}
+}
+document.getElementById("bscs").innerHTML=greetings;
+
+    </script>
+</body>
+</html>

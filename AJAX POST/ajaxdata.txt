@@ -1,0 +1,3 @@
+Ajax enables a web application 
+user to interact with a web page without the interruption of constant web page reloading. Website interaction happens quickly with only portions of the page reloading and refreshing. Ajax is made up of the following technologies: XHTML and CSS 
+for presenting information.

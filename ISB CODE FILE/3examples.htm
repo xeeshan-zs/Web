@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body>
+	<style>
+		.circle{
+			background-color: aquamarine;
+			margin:50px;
+			border-radius:100%;
+			width:200px;
+			height:150px;
+			text-align: center;
+			font-size:18px;
+			padding-top:50px;
+		}
+	</style>
+	<h1>EXAMPLE1: HTML Event Attributes</h1>
+	<div class="circle">Click here to <br/>make this circle red</div>
+	
+	<h1>EXAMPLE2: Element Properties</h1>
+	<div class="circle" id="circle1">Hover over to <br/>make this circle Blue</div>
+	
+	<script>
+		document.getElementById('circle1').onmouseover = makeBlue;
+		function makeBlue()
+		{
+			document.getElementById('circle1').style.backgroundColor = 'blue';
+		}
+	</script>
+
+	
+	<h1>EXAMPLE3: <u>addEventListener()</u> Function</h1>
+	<div class="circle" id="circle2">Click here to <br/>make this circle Yellow</div>
+	
+	<script>
+		document.getElementById('circle2').addEventListener('click', makeYellow,true)
+		function makeYellow()
+		{
+			document.getElementById('circle2').style.backgroundColor = 'Yellow';
+		}
+	</script>
+
+</body>
+</html>

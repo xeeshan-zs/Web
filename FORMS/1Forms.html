@@ -1,0 +1,33 @@
+<!--An HTML form is used to collect user input. 
+The user input is most often sent to a server for processing.-->
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>HTML Forms</h2>
+<!--The <form> Element
+The HTML <form> element is used to create an HTML form for user input:
+The <form> element is a container for different 
+types of input elements, such as: text fields, checkboxes, radio buttons, submit buttons, etc.
+-->
+<form action="/numl_page.php">
+
+  <label for="fname">First name:</label><br>
+   <!--The <label> tag in HTML
+    is used to provide a usability improvement for mouse users i.e, 
+    if a user clicks on the text within the <label> element, 
+    it toggles the control. The <label> tag defines the label 
+    for <button>, <input>, <meter>, <output>, <progress>, 
+    <select>, or <textarea> element.-->
+
+  <input type="text" id="fname" name="fname" value="shagufta"><br>
+  <label for="lname">Last name:</label><br>
+  <input type="text" id="lname" name="lname" value="Munir"><br><br>
+  <input type="submit" value="Submit">
+</form> 
+<p>If you click the "Submit" button, the form-data will be sent to a page called "/numl_page.php".</p>
+<br>
+<p> <B> Class Task: <br></B> Code HTML FORM that contain the elements and attributes we learned in class</p>
+</body>
+</html>

@@ -1,0 +1,342 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>user registration form validation using javascript</title>
+<style>
+
+*{
+	margin:0px;
+	padding:0px;
+	}
+body{
+	font-family:tahoma;
+}
+
+#container{
+	width:550px;
+	background-color:rgba(300,300,300,.10);
+	margin:auto;
+	margin-top:10px;
+	margin-bottom:10px;
+	box-shadow:0 0 10px #6E6E6E;
+	}
+	
+#container_body{
+	padding:30px;
+	}
+.title{
+	font-size:24px;
+	color:black;
+	text-align:center;
+	padding:15px;
+	
+	}
+.scnd{ 
+	font-size:15px;
+	color:#959595;
+	text-align:center;
+	
+	}
+#frmnm{
+	padding:25px 0 0 15px;
+	}
+.fnln{
+	 margin-right:25px;}
+.input_name{
+	width:207px;
+	padding:5px;
+	font-size:18px;}
+#email_form{
+	clear:both;
+	padding:15px 0 10px 0px;
+	}
+.input_email{
+	width:434px;
+	padding:5px;
+	font-size:18px;
+	}
+#Re_email_form{
+	padding:10px 0 10px 0px;
+	}
+.input_Re_email{
+	width:434px;
+	padding:5px;
+	font-size:18px;
+	
+	}
+
+#pwdfrm{
+	padding:10px 0 10px 0px;
+	}
+.input_password{
+	width:434px;
+	padding:5px;
+	font-size:18px;
+	
+	}
+.birthday_title{
+	font-size:15px; 
+	color:#B2B2B2; 
+    font-family:tahoma;
+	padding:0 0 5px 5px;
+	
+	color:#9A9A9A;
+	}
+select{
+	padding:2px;
+	color:black;
+	font-family:tahoma;
+	}
+#birthday{
+	font-size:10px;
+	color:#656565;
+	font-family:tahoma;
+	font-family:tahoma;
+	
+	}
+#radio_button{
+
+	color:black;
+	}
+#sign_user{
+	font-size:17px;
+	color:#FFF;
+	text-align:center;
+	background-color:#464EE9;
+	padding:8px;
+	margin-top:10px;
+
+	cursor:pointer;
+	}
+#errorBox{
+	font-size:15px;
+	}
+
+
+
+</style>
+<script>
+function Submit(){
+	var emailRegex = /^[A-Za-z0-9._]*\@[A-Za-z]*\.[A-Za-z]{2,5}$/;
+	var fname = document.form.Name.value,
+		lname = document.form.LastName.value,
+		femail = document.form.Email.value,
+		freemail = document.form.enterEmail.value,
+		fpassword = document.form.Password.value,
+		fmonth = document.form.birthday_month.value,
+		fday = document.form.birthday_day.value,
+		fyear = document.form.birthday_year.value;
+		
+	if( fname == "" || fname == null)
+   {
+     document.form.Name.focus() ;
+	 document.getElementById("errorBox").innerHTML = "Enter The First Name";
+     return false;
+   }
+	if( lname == "" || lname  == null )
+   {
+     document.form.LastName.focus() ;
+	  document.getElementById("errorBox").innerHTML = "Enter The Last Name";
+     return false;
+   }
+   
+   if (femail == ""  || femail  == null)
+	{
+		document.form.Email.focus();
+		document.getElementById("errorBox").innerHTML = "Enter The Email-Id";
+		return false;
+	 }else if(!emailRegex.test(femail)){
+		document.form.Email.focus();
+		document.getElementById("errorBox").innerHTML = "Enter The Valid Email-Id";
+		return false;
+	 }
+	 
+	  if (freemail == "" || freemail  == null )
+	{
+		document.form.enterEmail.focus();
+		document.getElementById("errorBox").innerHTML = "Re-Enter The Email-Id";
+		return false;
+	 }else if(!emailRegex.test(freemail)){
+		document.form.enterEmail.focus();
+		document.getElementById("errorBox").innerHTML = "Re-Enter The Valid Email-Id";
+		return false;
+	 }
+	 
+	 if(freemail !=  femail){
+		 document.form.enterEmail.focus();
+		 document.getElementById("errorBox").innerHTML = "Email-Id's Are Not Matching, Re-Enter Again";
+		 return false; 
+		 }
+	 
+	 
+	if(fpassword == "" || fpassword == null)
+	 {
+		 document.form.Password.focus();
+		 document.getElementById("errorBox").innerHTML = "Enter The Password";
+		 return false;
+	 }
+	 
+		 if (fmonth == "" || fmonth == null) {
+        document.form.birthday_month.focus();
+		document.getElementById("errorBox").innerHTML = "Select The Birthday Month";
+        return false;
+     }
+	 if (fday == "") {
+        document.form.birthday_day.focus();
+		document.getElementById("errorBox").innerHTML = "Select The Birthday Day";
+        return false;
+     }
+	 if (fyear == "" || fyear == null) {
+        document.form.birthday_year.focus();
+		document.getElementById("errorBox").innerHTML = "Select The Birthday Year";
+        return false;
+     }
+		if(document.form.radiobutton[0].checked == false && document.form.radiobutton[1].checked == false){
+				document.getElementById("errorBox").innerHTML = "Select Your Gender";
+			 return false;
+			}
+		if(fname != '' && lname != '' && femail != '' && freemail != '' && fpassword != '' && fmonth != '' && fday != '' && fyear != ''){
+			document.getElementById("errorBox").innerHTML = "Form Submitted Successfully! THANK YOU For Joining";
+			}
+		  
+}
+
+</script>
+</head>
+
+<body>
+
+  <p>&nbsp;</p>
+  <p>&nbsp;</p>
+
+
+<div id="description"></div>
+<div id="container">
+  <div id="container_body">
+    <div>
+      <h3 class="title">User Registration Form </h3>
+      <p class="scnd">Form Validated Using Javascript</p>
+      <br>
+    </div>
+    <div id="frmnm">
+      <div class="fnln">
+       <form name="form" >
+       <div></div>
+       <div id="errorBox"></div>
+        <input type="text" name="Name" value="" placeholder="  First Name  "  class="input_name" >
+        <input type="text" name="LastName" value="" placeholder="  Last Name " class="input_name" >
+        <div id="email_form">
+          <input type="text" name="Email" value=""  placeholder="Email" class="input_email">
+    </div>
+      <div id="Re_email_form">
+        <input type="email"  name="enterEmail" value=""  placeholder="Re-enter  Your Email-Id" class="input_Re_email" required>
+      </div>
+      <div id="pwdfrm">
+        <input type="password" name="Password" value=""  placeholder="New Password" class="input_password">
+      </div>
+      <div>
+        <h5  style=	"color:#959595" class="birthday_title">Birthday</h5>
+      </div>
+      <div>
+        <p>
+          <select name="birthday_month" >
+            <option value="" selected >Month</option>
+            <option value="1">Jan</option>
+            <option value="2">Feb</option>
+            <option value="3">Mar</option>
+            <option value="4">Apr</option>
+            <option value="5">May</option>
+            <option value="6">Jun</option>
+            <option value="7">Jul</option>
+            <option value="8">Aug</option>
+            <option value="9">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+          </select><img src="form/looo.png" style="float:right">
+          &nbsp;&nbsp;
+          <select name="birthday_day" >
+            <option value="" selected>Day</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+          </select>
+          &nbsp;&nbsp;
+          <select name="birthday_year">
+            <option value="" selected>Year</option>
+           
+            <option value="2008">2008</option>
+            <option value="2007">2007</option>
+            <option value="2006">2006</option>
+            <option value="2005">2005</option>
+            <option value="2004">2004</option>
+            <option value="2003">2003</option>
+            <option value="2002">2002</option>
+            <option value="2001">2001</option>
+            <option value="2000">2000</option>
+            <option value="1999">1999</option>
+            <option value="1998">1998</option>
+            <option value="1997">1997</option>
+            <option value="1996">1996</option>
+            <option value="1995">1995</option>
+            <option value="1994">1994</option>
+            <option value="1993">1993</option>
+            <option value="1992">1992</option>
+            <option value="1991">1991</option>
+            <option value="1990">1990</option>
+          </select>
+          </h6>
+        </p>
+        <p>
+        </p>
+        <div align="right"></div>
+        </div>
+        
+      <div id="radio_button" >
+        <p>
+          <input type="radio" name="radiobutton" value="Female">
+          <label >Female</label>
+         
+          <input type="radio" name="radiobutton" value="Male">
+          <label >Male  </label>
+        </p>
+      </div>
+       <div>
+        <p id="sign_user" onClick="Submit()">Sign Up </p>
+      </div>
+     </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

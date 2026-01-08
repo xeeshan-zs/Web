@@ -1,0 +1,525 @@
+
+ <!doctype html>
+<html>
+<meta charset="utf-8">
+<head>
+<title>Hello, HTML!</title>
+<script type="text/javascript" src="counter.js"></script>
+</head>
+<body onload="countToTen();">
+<h1>Example 1: Javascript in an external .js file</h1>
+<p id="theCount">0</p>
+<br/>
+<h1>Example 2: Javscript inside the event attribute</h1>
+<div onClick="this.style.backgroundColor='red'" style="width:100px; height:100px; background-color:blue;"></div>
+<br/>
+<h1>Example 3: Variables Global versus Local</h1>
+<script>
+var movie ="Godfather";
+function showGoodMovie(){
+	alert(movie+" is a good movie");
+	}
+function showBadMovie(){
+	//This movie is a glogal variable
+	movie = "Speed: Cruise Control";
+	alert(movie+" is a bad movie");
+	}
+</script>
+<button onClick="showGoodMovie()">Show Good Movie</button> &nbsp; &nbsp; <button onClick="showBadMovie()">Show Bad Movie</button>
+<br/>
+<h1>Example 4: Constants and different data types</h1>
+<script>
+const heightOfTheEmpireStateBuilding = 1454;
+const speedOfLight = 299792458;
+</script>
+<button onClick="alert('Height of the Empire State Building: '+ heightOfTheEmpireStateBuilding+'\n'+'Speed of Light: '+ speedOfLight)">General Knowledge</button>
+<h4>Numbers</h4>
+<p id="para"></p>
+<script>
+var numberOfDucks = 4;
+var populationOfSpain = 47200000;
+document.getElementById('para').innerHTML = numberOfDucks;
+//Number() function
+document.write(Number(populationOfSpain));
+//parseInt() and parseFloat()
+document.write("<br/>"+parseInt(22.34)+"<br/>");
+document.write(parseFloat(22.00)+"<br/>");
+
+document.write("<h4>Not a Number</h4>");
+document.write("<br/>"+Number("Twelve"));
+
+document.write("<h4>Undefined</h4>");
+var twelve;
+document.write("<br/>");
+document.write(twelve);
+</script>
+<h4>Strings</h4>
+<script>
+var watzThisString = 'JavaScript is Fun!';
+document.write(" The Output for the charAt() function is ");
+document.write(watzThisString.charAt(3));
+//concat
+document.write("<br/>"+"The Output for the concat() function is ");
+document.write (watzThisString.concat(' We love JavaScript!'));
+//indexOf
+document.write("<br/>"+"The Output for the indexOf() function is ");
+document.write (watzThisString.indexOf('Fun'));
+//split
+document.write("<br/>"+"The Output for the split() function is ");
+document.write (watzThisString.split('F'));
+//substr()
+document.write("<br/>"+"The Output for the substr() function is ");
+document.write (watzThisString.substr(2,5));
+//substring
+document.write("<br/>"+"The Output for the substr() function is ");
+document.write (watzThisString.substring(2,5));
+//toLower
+document.write("<br/>"+"The Output for the toLower() function is ");
+document.write (watzThisString.toLowerCase());
+//toUpper
+document.write("<br/>"+"The Output for the toUpper() function is ");
+document.write (watzThisString.toUpperCase());
+</script>
+
+<h4>Boolean</h4>
+<!-- The Boolean function -->
+<!--In JavaScript, the following values always evaluate to a Boolean false
+value:
+• NaN
+• undefined
+• 0 (numeric value zero)
+• -0
+• "" (empty string)
+• false-->
+<script>
+document.write("Is 3 Greater than 10 ?" +Boolean(3>10)+"</br>");
+document.write("Is 21 equal to 12? "+Boolean(21 === 12)+"</br>");
+</script>
+
+<!-- Arrays in Javascript -->
+<h1>Arrays</h1>
+<!-- Arrays are zero indexed -->
+<h4>Creating Arrays with the New Keyword: var catNames = new Array("Larry", "Fuzzball", "Mr. Furly");</h4>
+<script>
+var catNames = new Array("Larry", "Fuzzball","Mr. Furly");
+</script>
+<h4>Creating Arrays with Array literals: var dogNames =["Shaggy", "Tennesee", "Dr. Spock"];</h4>
+<script>var dogNames =["Shaggy", "Tennesee", "Dr. Spock"];</script>
+<h4>Populating Arrays & Array Properties</h4>
+<script>var peopleList =[];
+peopleList[0] = "Chris Minnick";
+peopleList[1] = "Eva Holland";
+peopleList[2] = "Abraham Lincoln";
+document.write("The length of the Array is: "+peopleList.length + "</br>");
+peopleList[100] = "Tina Turner"
+document.write("The Size of the Aray is: "+peopleList.length + "</br>");
+</script>
+<!--  Array Methods To be done by the students -->
+<h1>Looping through an Array</h1>
+<script>
+var areaCodes = ["770", "404", "718", "202", "901","305", "312", "313", "215", "803"];
+for (x=0; x < areaCodes.length - 1; x++){
+document.write("Different Area Code:" + areaCodes[x]+ "<br>");
+}
+</script>
+<h1>Looping through the Elements of the document Object with for in loop</h1>
+<style>
+.columns {
+-webkit-column-count: 6; // Chrome, Safari, Opera
+-moz-column-count: 6; // Firefox
+column-count: 6;
+}
+</style>
+<div class="columns">
+<script>
+for (var prop in document){
+document.write (prop + "<br>");
+}
+</script>
+</div>
+<h1>Functions in Javascript</h1>
+<script>
+function addZ(aString) {
+aString += "z";
+return aString;
+}
+var result = addZ("I have Javascript Skill","second parameter");
+document.write(result);
+//Passing Arguments in Functions
+document.write("<h4>Passing Argument in Functions</h4>");
+function myTacos(meat,produce){
+document.write(meat); // writes "beef"
+document.write("&nbsp;");
+document.write(produce); // writes "onions"
+}
+myTacos("beef","onions");
+</script>
+<h4>Passing Arguments by Value and reference</h4>
+<p>If you use a variable with one of the primitive data types to pass your
+argument, the argument passes by value. What this means is the new variable
+created inside the function is totally separate from the variable used to
+pass the argument, and no matter what happens after the value gets into the
+function,the variable outside of the function won’t change.<br/>
+Primitive data types in JavaScript are string,    number, Boolean,
+undefined, and null.</p>
+<script>
+/**
+* Increments two numbers
+* @param {number} number1
+* @param {number} number2
+*/
+function addToMyNumbers(number1,number2){
+number1++;
+number2++;
+document.write("number 1: " + number1);
+document.write("number 2: " + number2);
+}
+var number1 = 3;
+var number2 = 12;
+addToMyNumbers(number1,number2); // pass the arguments
+document.write("original number1: " + number1 );
+document.write("original number2: " + number2 );
+</script>
+<h4>Calling a function without all the arguments</h4>
+<script>
+  function displayThree(first, second, third){
+	  document.write("first: "+first+ "</br>");
+	  document.write("second: "+ second +"</br>");
+	  document.write("third: "+ third +"</br>");
+	  }
+</script>
+<button onClick="displayThree('The first parameter', 'The second parameter')">Two Arguments</button> 
+<button onClick="displayThree('The first parameter', 'The second parameter','the third parameter')">Three Arguments</button> 
+<script>
+ /**
+*Flexible Welcome Message
+*/
+function flexibleWelcome(){
+var welcome = "<br/><br/>"+"Welcome,";
+for (i = 0; i < arguments.length; i++) {
+welcome = welcome + arguments[i] + " ";
+}
+return welcome;
+}
+document.write(flexibleWelcome("Christopher" ,"James" , "Phoenix" , "Minnick") + "</br>");
+document. write(flexibleWelcome("Eva" , "Ann" ,"Holland") + "</br>");
+</script>
+<h4>Anonymous Functions</h4>
+<script>
+ var doTheThing = function(thingToDo) {
+document.write("I will do this thing: " + thingToDo);
+}
+document.write(doTheThing());
+</script>
+<h1>Objects in Javascript</h1>
+<h3>Defining Objects with literals</h3>
+<script>
+  /* var guitar = {
+bodyColor: "black",
+scratchPlateColor: "white",
+numberOfStrings: 6,
+brand: "Yamaha",
+bodyType: "solid",
+strum: function() {...},
+tune: function() {...}
+};*/
+var person = {eyes: 2, feet: 2, hands: 2, eyeColor:"blue"};
+
+var human ={};
+human.eyes =2;
+human.legs = 2;
+</script>
+<h3>Defining Objects with the Object Constructor</h3>
+<script>
+var employee = new Object();
+employee.feet = 2;
+employee.name = "Sandy";
+employee.hair = "black";
+employee.mood = function(){document.write("Happy Scripting")};
+employee.mood();
+</script>
+<h1>Getting Elements by ID, Tag Name, or Class</h1>
+<!--Getting Elements by Id-->
+<h3>Getting Element by Id</h3>
+<script>
+function calculateMPG(miles,gallons){
+document.getElementById("displayMiles").innerHTML = parseInt(miles);
+document.getElementById("displayGallons").innerHTML = parseInt(gallons);
+document.getElementById("displayMPG").innerHTML = miles/gallons;
+}
+</script>
+<p>You drove <span id="displayMiles">___</span>miles.</p>
+<p>You used <span id="displayGallons">___</span>gallons of gas.</p>
+<p>Your MPG is <span id="displayMPG">___</span>.
+<br/><br/>
+<button onClick="getInput()">Calculate Miles per Gallon</button>
+<script>
+function getInput()
+{
+var milesDriven = prompt("Enter miles driven");
+var gallonsGas = prompt("Enter the gallons of gas used");
+calculateMPG(milesDriven,gallonsGas);
+}
+</script>
+<!--Get Elements by tag name-->
+<h3>Get Elements by tag name</h3>
+<script>
+function numberElements(tagName){
+	var getTags = document.getElementsByTagName(tagName);
+	for(i=0; i < getTags.length; i++){
+       getTags[i].innerHTML = i+1;
+      }
+     }
+</script>
+<h6>this text will go away</h6>
+<h6>this will get overwritten</h6>
+<h6>JavaScript will erase this</h6>
+<h6>this text will go away</h6>
+<h6>this will get overwritten</h6>
+<h6>JavaScript will erase this</h6>
+
+<br/>
+<button onClick="numberElements('h6')" > Number the h6</button>
+<!-- Get Element by Class Name -->
+<script>
+function checkMath(result){
+var userMath =
+document.getElementById("answer1").value;
+var errors = document.getElementsByClassName("error");
+if(parseInt(userMath) != parseInt(result)) {
+   errors[0].innerHTML = "That’s wrong. You entered " + userMath + ". The answer is " + result;
+  } 
+else {
+    errors[0].innerHTML = "Correct!";
+  }
+}
+</script>
+<label for = "number1">4+1 = </label><input type="text" id="answer1" value="">
+<button id="submit" onclick="checkMath(4+1);">Check your math!</button>
+<h1 style="color:red;" class="error"></h1>
+
+<!-- Create Elements in HTML-->
+<h3>Create Elements in javascript</h3>
+<h1>Here are some types of balls</h1>
+<ul id="ballList">
+</ul>
+<script>
+var typeOfBall = ["basket", "base", "soccer", "foot", "hand"];
+for (i=0; i<typeOfBall.length; i++) {
+    var listElement = document.createElement("li");
+    listElement.innerHTML = typeOfBall[i];
+    document.getElementById("ballList").appendChild(listElement);
+}
+</script>
+
+<!--Deleting Elements Using Html-->
+<script>
+function removeFirstParagraph(){
+var firstPara = document.getElementById("firstparagraph");
+firstPara.parentNode.removeChild(firstPara);
+}
+</script>
+<div id="gibberish">
+<h3>This is Gibberish</h3>
+<p id="firstparagraph">Lorem ipsum dolor sit amet,
+consectetur adipiscing elit. Vestibulum
+molestie pulvinar ante, a volutpat est
+sodales et. Ut gravida justo ac leo euismod,
+et tempus magna posuere. Cum sociis natoque
+penatibus et magnis dis parturient montes,
+nascetur ridiculus mus. Integer non mi iaculis,
+facilisis risus et, vestibulum lorem. Sed quam
+ex, placerat nec tristique id, mattis fringilla
+ligula. Maecenas a pretium justo. Suspendissesit amet nibh consectetur, tristique tellus
+quis, congue arcu. Etiam pellentesque dictum
+elit eget semper. Phasellus orci neque, semper
+ac tortor ac, laoreet ultricies enim.</p>
+</div>
+<button onclick="removeFirstParagraph();">Remove Gibberish!</button>
+
+<!--Handling Events in Javascript-->
+<h1>Using Events in JavaScript</h1>
+<h3>Using inline event handlers</h3>
+<a href="" onclick="alert('A link is clicked!'); alert('An inline event handler is at work');">Click Here</a>
+
+<h3>Handling events using 'Element Properties', Attaching Events to Elements Using Event Properties</h3>
+<script>
+// wait until the window is loaded before registering theonclick event
+window.onload = initializer;
+// create a global counting variable
+var theCount = 0;
+/**Registers onclick event*/
+function initializer(){
+document.getElementById("incrementButton").onclick = increaseCount;
+}
+
+/** Increments theCount and displays result. */
+function increaseCount(){
+theCount++;
+document.getElementById("currentCount").innerHTML = theCount;
+}
+</script>
+<h4>Click the button to count.</h4>
+<p>Current Number: <span id="currentCount">0</span></p>
+<button id="incrementButton">Increase Count</button>
+
+<!--Event handling using addEventListener-->
+<h3>Event handling using addEventListener</h3>
+<p>The addEventListener method listens for events on any DOM node and
+  triggers actions based on those events. When the function specified as an
+  action for the event runs, it automatically receives a single argument, the
+  Event object. By convention, we name this argument e.
+  
+  addEventListener() has several benefits over using the DOM event
+  attributes:</p>
+<p>✓✓You can apply more than one event listener to an element.
+</p>
+<p>✓✓It works on any node in the DOM tree, not just on elements.
+</p>
+<p>✓✓It gives you more control over when it’s activated. 
+  <script>
+// wait until the window is loaded before registering the onclick event
+window.addEventListener('load',registerEvents,false);
+// create a global counting variable
+var theCount = 0;
+/**
+Registers onclick events
+*/
+function registerEvents(e){
+document.getElementById("incrementedButton").addEventListener('click',increaseCounter,false);
+document.getElementById("incrementedButton").addEventListener('click',changeSize,false);
+}
+/**
+Increments theCount and displays result.
+*/
+function increaseCounter(e){
+theCount++;
+document.getElementById("currentCounter").innerHTML = theCount;
+}
+/**
+Change the font size of the count text
+*/
+function changeSize(e){
+document.getElementById("currentCounter").style.fontWeight = theCount;
+}
+  </script>
+</p>
+<h4>Click the button to count.</h4>
+<p>Current Number: <span id="currentCounter">0</span></p>
+<button id="incrementedButton">Increase Count</button>
+
+<!-- Working with Forms -->
+<h1>Working with forms</h1>
+<strong>By index number:</strong> When a form element is created in the document, it
+is assigned an index number, starting with zero. To access the first form
+in the document, use <span style="color: #F03"><em><strong>document.forms[0]</strong></em><br/><br/>
+</span><strong>By name:</strong> You can also access forms using the value of the name
+attribute of the form element. For example, to get the value of the
+action property of a form with a name of "subscribeForm", you
+would use document.forms.subscribeForm.action. Or you can
+use the square brackets method of accessing properties and write
+<em><strong style="color: #F03">document.forms["subscribeForm"].action</strong></em>
+<!--Form Object method-->
+<h3>Using the Form object’s methods</h3>
+The Form object has two methods: reset() and submit().
+<script>
+function setFormDefaults(){
+document.forms.subscribeForm.method = "post";
+document.forms.subscribeForm.target = "_blank";
+document.forms.subscribeForm.action ="results.php";
+//register the button events
+document.getElementById('btnSubscribe').addEventListener('click', submitForm);
+document.getElementById('btnReset').addEventListener('click', resetForm);
+}
+function submitForm() {
+document.forms.subscribeForm.submit();
+}
+function resetForm() {
+document.forms.subscribeForm.reset();
+}
+</script>
+<form name="subscribeForm">
+<h4>Subscribe to our mailing list</h4>
+<label for="mce‐EMAIL">Email Address </label>
+<input type="email" value="" name="EMAIL" id="mce‐EMAIL">
+<button type="button" onClick="setFormDefaults();">Set the values of the form attributes</button>
+<button type="button" id="btnSubscribe">Subscribe!</button>
+<button type="button" id="btnReset">Reset</button>
+</form>
+<!--Accessing form elements -->
+<h3>Accessing form elements</h3>
+<ol>
+<li>Use the index number of the form and of its input fields.<br/> 
+  <span style="color: #F30"><em><strong>document.forms[0].elements[0] </strong></em><strong></strong>
+  </span>
+</li>
+<li>Use the name of the form and the name of the input field.<br/> 
+<em style="color: #F30"><strong>document.myForm.firstName</strong></em>
+</li>
+<li>Use getElementById to select the form and the name of the input
+field to select the input. <br/> 
+<span style="color: #F30"><em><strong>document.getElementById("myForm").firstName</strong></em></span></li>
+<li>Use a unique id attribute value on the field to access the field
+directly.<br/> 
+<em style="color: #F30"><strong>document.getElementById("firstName")</strong></em>
+</li>
+</ol>
+
+<h3>Getting and setting form element values</h3>
+<form name="mathWiz">
+<label>First Number: <input type="number" name="numberOne"></label><br>
+<label>Second Number: <input type="number"name="numberTwo"></label><br>
+<label>Operator:
+<select name="operator">
+<option value="add"> + </option>
+<option value="subtract"> ‐ </option>
+<option value="multiply"> * </option>
+<option value="divide"> / </option>
+</select>
+</label>
+<br/>
+<input type="button" name="operate" value="Do the Math!"><br>
+<label>Result: <input type="number" name="theResult">
+</label>
+</form>
+<script>
+document.mathWiz.operate.addEventListener('click', doTheMath,false);
+function doTheMath() {
+var first =
+parseInt(document.mathWiz.numberOne.value);
+var second =
+parseInt(document.mathWiz.numberTwo.value);
+var operator = document.mathWiz.operator.value;
+switch (operator){
+case "add":
+var answer = first + second;
+break;
+case "subtract":
+var answer = first - second;
+break;
+case "multiply":
+var answer = first * second;
+break;
+case "divide":
+var answer = first / second;
+break;
+}
+document.mathWiz.theResult.value = answer;
+}
+</script>
+
+<!--Working with CSS and Graphics-->
+<h1>Working with CSS and Graphics</h1>
+<h3>Using the Style Object</h3>
+<p>Some of the things that you can do with the Style object are  </p>
+<p>✓✓Change text colors to highlight keywords entered into search boxes  </p>
+<p>✓✓Animate an object after a user clicks on it  </p>
+<p>✓✓Change the border and background color of the part of a form the user
+  is currently editing </p>
+  <p>✓✓Expand and collapse or hide and show different parts of a page    </p>
+<p>✓✓Create tips or help boxes that appear above the content of the page
+    when a user clicks a link </p>
+<p>&nbsp;</p>
+<p><strong style="color: #F30">The properties of the Style object mirror CSS properties. The difference between the two is that the DOM Style objects’ properties are spelled using camelCase instead of using CSS’s dashed format. </strong></p>
+</body>
+</html>

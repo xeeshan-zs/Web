@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Flex example</title>
+</head>
+<style>
+	div{
+		border:solid 2px black;
+		padding:5px;
+		display:flex;
+		flex-direction:row-reverse;
+		justify-content:space-between;
+		/*flex-wrap:wrap;*/
+		height:300px;
+		align-items:center
+	}
+	section{
+		border:solid 2px black;
+		margin:2px;
+		width:500px;
+	}
+	#services-card {
+   	    padding: 30px 30px;
+    	border: 1px solid #09AFF4;
+    	border-radius: 20px;
+    	width: 25%;
+        background: -webkit-linear-gradient(bottom right, transparent 50%, green 50%) right bottom;
+        background: -o-linear-gradient(bottom right, transparent 50%, green 50%) right bottom;
+        background: linear-gradient(to top left, transparent 50%, green 50%) right bottom;
+        background-size: 200%;
+        transition: .5s ease-out;
+       }
+    #services-card:hover {
+       color: black;
+       text-decoration: wavy;
+       background-position: left top;
+       background-color: brown;
+      }
+</style>
+<body>
+	<div>
+		<section id="services-card">1</section>
+		<section id="services-card">2</section>
+		<section id="services-card">3</section>
+		<section id="services-card">4</section>
+		<section id="services-card">5</section>
+		<section id="services-card">6</section>
+	</div>
+</body>
+</html>
